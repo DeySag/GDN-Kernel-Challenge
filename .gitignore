@@ -1,0 +1,26 @@
+# Organisers' codebase
+/handout/
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# CUDA compilation artifacts
+.build/
+*.so
+*.o
+*.ptx
+*.cubin
+
+# Model weights
+*.safetensors
+
+# Profiling artifacts
+*.ncu-rep
+*.nsys-rep
+
+# Credentials
+.env
+.env.*
