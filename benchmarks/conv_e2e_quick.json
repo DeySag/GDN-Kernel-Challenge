@@ -1,0 +1,58 @@
+{
+  "submission": "/kaggle/working/GDN-Kernel-Challenge/my_submission",
+  "kernels_provided": [
+    "conv1d_prefill",
+    "conv1d_decode",
+    "gdn_prefill",
+    "gdn_decode",
+    "gated_rmsnorm"
+  ],
+  "own_backbone": true,
+  "gpu": "Tesla T4",
+  "e2e": {
+    "correctness": {
+      "top1": 0.9929906129837036,
+      "top1_strict": 0.9836448431015015,
+      "positions": 1712,
+      "mismatches": 12,
+      "kl_mean": 0.0006995624280088801,
+      "kl_max": 0.0061148204981918124,
+      "finite": true,
+      "passed": true
+    },
+    "timing": [
+      {
+        "scenario": "prefill_b1_t4096",
+        "baseline_ms": 2734.338,
+        "submission_ms": 2554.53,
+        "speedup": 1.0704,
+        "unit": "ms per prefill"
+      },
+      {
+        "scenario": "prefill_b8_t512",
+        "baseline_ms": 2444.781,
+        "submission_ms": 2241.064,
+        "speedup": 1.0801,
+        "unit": "ms per prefill"
+      },
+      {
+        "scenario": "decode_b1_ctx512",
+        "baseline_ms": 39.169,
+        "submission_ms": 37.886,
+        "speedup": 1.0393,
+        "unit": "ms per decode step"
+      },
+      {
+        "scenario": "decode_b32_ctx256",
+        "baseline_ms": 97.469,
+        "submission_ms": 95.803,
+        "speedup": 1.0185,
+        "unit": "ms per decode step"
+      }
+    ],
+    "speedup": 1.0517875040167242,
+    "test_set": "data/dev_test_set.json",
+    "shared_weights": false
+  },
+  "wall_seconds": 144.7
+}

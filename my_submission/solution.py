@@ -10,34 +10,9 @@ Rules of the interface (full contracts in GDN_Kernel_Challenge.pdf, section 3):
 As given, every function just calls the baseline, so `python evaluate.py submission_template` reports ~1.0x.
 """
 import torch
-import ctypes
-import os
 
 from gdnbench import reference          # the baseline (= the reference); handy while you build your own kernels
-from gdnbench.cuda import load_cuda, ptr, stream
 
-cuda_source = os.path.join(
-    os.path.dirname(__file__),
-    "kernels",
-    "conv1d_decode.cu"
-)
-
-lib_conv = load_cuda(
-    [cuda_source],
-    name="conv_decode"
-)
-
-lib_conv.launch_conv1d_decode.argtypes = [
-    ctypes.c_void_p,
-    ctypes.c_void_p,
-    ctypes.c_void_p,
-    ctypes.c_void_p,
-    ctypes.c_int,
-    ctypes.c_int,
-    ctypes.c_void_p
-]
-
-lib_conv.launch_conv1d_decode.restype = ctypes.c_int
 
 def conv1d_prefill(x, weight):
     """x [B,T,C] bf16, weight [C,K] bf16 -> (y [B,T,C] bf16, conv_state [B,C,K] bf16)."""
@@ -46,21 +21,7 @@ def conv1d_prefill(x, weight):
 
 def conv1d_decode(x, conv_state, weight):
     """x [B,C] bf16, conv_state [B,C,K] bf16 (update in place), weight [C,K] bf16 -> y [B,C] bf16."""
-    B,C = x.shape
-    y = torch.empty_like(x) #allocate output tensor
-    err = lib_conv.launch_conv1d_decode(
-        ptr(x),
-        ptr(conv_state),
-        ptr(weight),
-        ptr(y),
-        B,
-        C,
-        stream()
-    )
-
-    if err:
-        raise RuntimeError(f"CUDA launch error: {err}")
-    return y
+    return reference.conv1d_decode(x, conv_state, weight)
 
 
 def gdn_prefill(qkv, a, b, A_log, dt_bias):
@@ -94,3 +55,64 @@ class Backbone(SlotBackbone):
 
     # prefill(input_ids [B, T], max_len) -> logits [B, vocab]   and   decode(input_ids [B]) -> logits [B, vocab]
     # are inherited from SlotBackbone; override them in your own backbone.
+
+import ctypes
+from pathlib import Path
+from gdnbench.cuda import load_cuda, ptr, stream
+
+kernel_dir = Path(__file__).parent / "kernels"
+
+lib_d = load_cuda(
+    [str(kernel_dir / "conv1d_decode.cu")],
+    name="decode",
+    extra_flags=['-DDECODE_VERSION=6', '-DDECODE_BLOCK=128', '-DDECODE_SMALL_BLOCK=64']
+)
+
+lib_p = load_cuda(
+    [str(kernel_dir / "conv1d_prefill.cu")],
+    name="prefill",
+    extra_flags=['-DPREFILL_VERSION=4', '-DPREFILL_BLOCK=256', '-DPREFILL_TILE=4']
+)
+
+P = ctypes.c_void_p
+I = ctypes.c_int
+
+decode = lib_d.launch_conv1d_decode
+decode.argtypes = [P, P, P, P, I, I, P]
+decode.restype = I
+
+prefill = lib_p.launch_conv1d_prefill
+prefill.argtypes = [P, P, P, P, I, I, I, P]
+prefill.restype = I
+
+def conv1d_decode(x, conv_state, weight):
+    B, C = x.shape
+    y = torch.empty_like(x)
+
+    err = decode(
+        ptr(x), ptr(conv_state), ptr(weight),
+        ptr(y), B, C, stream()
+    )
+
+    if err:
+        raise RuntimeError(f"Decode CUDA error: {err}")
+
+    return y
+
+def conv1d_prefill(x, weight):
+    B, T, C = x.shape
+
+    y = torch.empty_like(x)
+    state = torch.empty(
+        (B, C, 4), device=x.device, dtype=x.dtype
+    )
+
+    err = prefill(
+        ptr(x), ptr(weight), ptr(y), ptr(state),
+        B, T, C, stream()
+    )
+
+    if err:
+        raise RuntimeError(f"Prefill CUDA error: {err}")
+
+    return y, state
