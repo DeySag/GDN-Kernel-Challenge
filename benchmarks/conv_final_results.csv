@@ -1,0 +1,7 @@
+experiment,kernel,passed,speedup,config,1_us,32_us,256_us,1x4096_us,4x2048_us,1x16384_us
+decode_v3_full,conv1d_decode,True,6.4413121837820535,"{'decode_version': 3, 'decode_block': 128}",5.0,20.6,133.1,,,
+decode_v6_full,conv1d_decode,True,6.4696557783433315,"{'decode_version': 6, 'decode_block': 128}",4.8999999999999995,20.5,133.1,,,
+decode_v1_full,conv1d_decode,True,6.390208332075302,{'decode_version': 1},5.1000000000000005,20.8,133.6,,,
+prefill_v4_t4_full,conv1d_prefill,True,27.124111892976607,"{'prefill_version': 4, 'prefill_tile': 4}",,,,430.09999999999997,872.4,1745.0
+prefill_tuned_b256_full,conv1d_prefill,True,27.371043344406555,"{'prefill_version': 4, 'prefill_tile': 4, 'prefill_block': 256}",,,,425.3,862.8,1732.6
+prefill_v1_full,conv1d_prefill,True,12.801064296602618,{'prefill_version': 1},,,,869.5,1871.8,3803.4

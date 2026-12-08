@@ -55,3 +55,64 @@ class Backbone(SlotBackbone):
 
     # prefill(input_ids [B, T], max_len) -> logits [B, vocab]   and   decode(input_ids [B]) -> logits [B, vocab]
     # are inherited from SlotBackbone; override them in your own backbone.
+
+import ctypes
+from pathlib import Path
+from gdnbench.cuda import load_cuda, ptr, stream
+
+kernel_dir = Path(__file__).parent / "kernels"
+
+lib_d = load_cuda(
+    [str(kernel_dir / "conv1d_decode.cu")],
+    name="decode",
+    extra_flags=['-DDECODE_VERSION=6', '-DDECODE_BLOCK=128', '-DDECODE_SMALL_BLOCK=64']
+)
+
+lib_p = load_cuda(
+    [str(kernel_dir / "conv1d_prefill.cu")],
+    name="prefill",
+    extra_flags=['-DPREFILL_VERSION=4', '-DPREFILL_BLOCK=256', '-DPREFILL_TILE=4']
+)
+
+P = ctypes.c_void_p
+I = ctypes.c_int
+
+decode = lib_d.launch_conv1d_decode
+decode.argtypes = [P, P, P, P, I, I, P]
+decode.restype = I
+
+prefill = lib_p.launch_conv1d_prefill
+prefill.argtypes = [P, P, P, P, I, I, I, P]
+prefill.restype = I
+
+def conv1d_decode(x, conv_state, weight):
+    B, C = x.shape
+    y = torch.empty_like(x)
+
+    err = decode(
+        ptr(x), ptr(conv_state), ptr(weight),
+        ptr(y), B, C, stream()
+    )
+
+    if err:
+        raise RuntimeError(f"Decode CUDA error: {err}")
+
+    return y
+
+def conv1d_prefill(x, weight):
+    B, T, C = x.shape
+
+    y = torch.empty_like(x)
+    state = torch.empty(
+        (B, C, 4), device=x.device, dtype=x.dtype
+    )
+
+    err = prefill(
+        ptr(x), ptr(weight), ptr(y), ptr(state),
+        B, T, C, stream()
+    )
+
+    if err:
+        raise RuntimeError(f"Prefill CUDA error: {err}")
+
+    return y, state
