@@ -1,0 +1,261 @@
+{
+  "c1_prep_c64": {
+    "config": {
+      "name": "c1_prep_c64",
+      "chunk": 64,
+      "recur": "torch",
+      "factors": "torch",
+      "warps": 4,
+      "solve": "split",
+      "rows": 4
+    },
+    "mode": "quick",
+    "passed": true,
+    "speedup": 1.118584182387544,
+    "returncode": 0,
+    "fingerprint": "c40762a04147162536bf0e9e22667dc173d225d7b45d3279a0501bda2418abf3",
+    "cases_passed": 10,
+    "cases_total": 10,
+    "timing": {
+      "1x4096": {
+        "submission_us": 17144.8,
+        "baseline_us": 18975.7,
+        "speedup": 1.1068
+      },
+      "4x2048": {
+        "submission_us": 32185.899999999998,
+        "baseline_us": 35766.2,
+        "speedup": 1.1112
+      },
+      "1x16384": {
+        "submission_us": 70171.0,
+        "baseline_us": 79853.3,
+        "speedup": 1.138
+      }
+    },
+    "rel_l2_max": 3.578600492462983e-05,
+    "max_rel_max": 0.0034965034965034965
+  },
+  "c2_split_c32_w2": {
+    "config": {
+      "name": "c2_split_c32_w2",
+      "chunk": 32,
+      "recur": "native",
+      "factors": "torch",
+      "warps": 2,
+      "solve": "joint",
+      "rows": 4
+    },
+    "mode": "quick",
+    "passed": true,
+    "speedup": 1.7017743065572362,
+    "returncode": 0,
+    "fingerprint": "c40762a04147162536bf0e9e22667dc173d225d7b45d3279a0501bda2418abf3",
+    "cases_passed": 10,
+    "cases_total": 10,
+    "timing": {
+      "1x4096": {
+        "submission_us": 10887.9,
+        "baseline_us": 19282.9,
+        "speedup": 1.771
+      },
+      "4x2048": {
+        "submission_us": 22627.1,
+        "baseline_us": 35343.9,
+        "speedup": 1.562
+      },
+      "1x16384": {
+        "submission_us": 44918.2,
+        "baseline_us": 80023.0,
+        "speedup": 1.7815
+      }
+    },
+    "rel_l2_max": 0.001309486996559889,
+    "max_rel_max": 0.005681818181818182
+  },
+  "c2_split_c64_w4": {
+    "config": {
+      "name": "c2_split_c64_w4",
+      "chunk": 64,
+      "recur": "native",
+      "factors": "torch",
+      "warps": 4,
+      "solve": "joint",
+      "rows": 4
+    },
+    "mode": "quick",
+    "passed": true,
+    "speedup": 1.4810608537918541,
+    "returncode": 0,
+    "fingerprint": "c40762a04147162536bf0e9e22667dc173d225d7b45d3279a0501bda2418abf3",
+    "cases_passed": 10,
+    "cases_total": 10,
+    "timing": {
+      "1x4096": {
+        "submission_us": 12794.7,
+        "baseline_us": 19459.5,
+        "speedup": 1.5209
+      },
+      "4x2048": {
+        "submission_us": 25845.9,
+        "baseline_us": 35734.299999999996,
+        "speedup": 1.3826
+      },
+      "1x16384": {
+        "submission_us": 51658.1,
+        "baseline_us": 79810.59999999999,
+        "speedup": 1.545
+      }
+    },
+    "rel_l2_max": 0.001309486996559889,
+    "max_rel_max": 0.005681818181818182
+  },
+  "c3_native_c32_w2": {
+    "config": {
+      "name": "c3_native_c32_w2",
+      "chunk": 32,
+      "recur": "native",
+      "factors": "native",
+      "warps": 2,
+      "solve": "joint",
+      "rows": 4
+    },
+    "mode": "quick",
+    "passed": true,
+    "speedup": 2.409558546606188,
+    "returncode": 0,
+    "fingerprint": "c40762a04147162536bf0e9e22667dc173d225d7b45d3279a0501bda2418abf3",
+    "cases_passed": 10,
+    "cases_total": 10,
+    "timing": {
+      "1x4096": {
+        "submission_us": 7613.900000000001,
+        "baseline_us": 19151.399999999998,
+        "speedup": 2.5153
+      },
+      "4x2048": {
+        "submission_us": 16055.1,
+        "baseline_us": 35461.1,
+        "speedup": 2.2087
+      },
+      "1x16384": {
+        "submission_us": 31429.8,
+        "baseline_us": 79144.8,
+        "speedup": 2.5181
+      }
+    },
+    "rel_l2_max": 0.0013498856146698817,
+    "max_rel_max": 0.005952380952380952
+  },
+  "c3_native_c64_w4": {
+    "config": {
+      "name": "c3_native_c64_w4",
+      "chunk": 64,
+      "recur": "native",
+      "factors": "native",
+      "warps": 4,
+      "solve": "joint",
+      "rows": 4
+    },
+    "mode": "quick",
+    "passed": true,
+    "speedup": 1.9376736559402172,
+    "returncode": 0,
+    "fingerprint": "c40762a04147162536bf0e9e22667dc173d225d7b45d3279a0501bda2418abf3",
+    "cases_passed": 10,
+    "cases_total": 10,
+    "timing": {
+      "1x4096": {
+        "submission_us": 9852.1,
+        "baseline_us": 19348.7,
+        "speedup": 1.9639
+      },
+      "4x2048": {
+        "submission_us": 20214.8,
+        "baseline_us": 35670.0,
+        "speedup": 1.7646
+      },
+      "1x16384": {
+        "submission_us": 39199.1,
+        "baseline_us": 82292.7,
+        "speedup": 2.0994
+      }
+    },
+    "rel_l2_max": 0.0013498856146698817,
+    "max_rel_max": 0.006993006993006993
+  },
+  "c3_native_c32_w4": {
+    "config": {
+      "name": "c3_native_c32_w4",
+      "chunk": 32,
+      "recur": "native",
+      "factors": "native",
+      "warps": 4,
+      "solve": "joint",
+      "rows": 4
+    },
+    "mode": "quick",
+    "passed": true,
+    "speedup": 2.34602081164588,
+    "returncode": 0,
+    "fingerprint": "c40762a04147162536bf0e9e22667dc173d225d7b45d3279a0501bda2418abf3",
+    "cases_passed": 10,
+    "cases_total": 10,
+    "timing": {
+      "1x4096": {
+        "submission_us": 8022.0,
+        "baseline_us": 19345.5,
+        "speedup": 2.4115
+      },
+      "4x2048": {
+        "submission_us": 16567.9,
+        "baseline_us": 36055.700000000004,
+        "speedup": 2.1762
+      },
+      "1x16384": {
+        "submission_us": 32518.1,
+        "baseline_us": 80005.4,
+        "speedup": 2.4603
+      }
+    },
+    "rel_l2_max": 0.0013498856146698817,
+    "max_rel_max": 0.005952380952380952
+  },
+  "c3_native_c64_w8": {
+    "config": {
+      "name": "c3_native_c64_w8",
+      "chunk": 64,
+      "recur": "native",
+      "factors": "native",
+      "warps": 8,
+      "solve": "joint",
+      "rows": 4
+    },
+    "mode": "quick",
+    "passed": true,
+    "speedup": 1.907495108255543,
+    "returncode": 0,
+    "fingerprint": "c40762a04147162536bf0e9e22667dc173d225d7b45d3279a0501bda2418abf3",
+    "cases_passed": 10,
+    "cases_total": 10,
+    "timing": {
+      "1x4096": {
+        "submission_us": 9930.7,
+        "baseline_us": 19500.0,
+        "speedup": 1.9636
+      },
+      "4x2048": {
+        "submission_us": 20602.3,
+        "baseline_us": 35940.5,
+        "speedup": 1.7445
+      },
+      "1x16384": {
+        "submission_us": 39614.9,
+        "baseline_us": 80265.2,
+        "speedup": 2.0261
+      }
+    },
+    "rel_l2_max": 0.0013498856146698817,
+    "max_rel_max": 0.006993006993006993
+  }
+}

@@ -1,0 +1,3 @@
+1x4096: prepare=4.706 ms, factors=15.888 ms, recurrence=14.589 ms
+4x2048: prepare=8.229 ms, factors=18.292 ms, recurrence=13.485 ms
+1x16384: prepare=16.389 ms, factors=35.552 ms, recurrence=34.360 ms

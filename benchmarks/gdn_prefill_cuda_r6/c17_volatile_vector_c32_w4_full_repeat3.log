@@ -1,0 +1,13 @@
+evaluating: /kaggle/working/GDN-Kernel-Challenge-v3/experiments/gdn_prefill_cuda_r6_workspace/submission
+kernels provided: ['conv1d_prefill', 'conv1d_decode', 'gdn_prefill', 'gdn_decode', 'gated_rmsnorm']
+backbone: the submission`s Backbone class
+
+[gdn_prefill] correctness: 10/10 cases passed
+[gdn_prefill]    1x4096: baseline   19.8717 ms   submission    3.3421 ms      5.95x
+[gdn_prefill]    4x2048: baseline   37.1156 ms   submission    7.0328 ms      5.28x
+[gdn_prefill]   1x16384: baseline   84.4544 ms   submission   13.3803 ms      6.31x
+
+=============================== RESULTS ===============================
+kernel          status          speedup
+gdn_prefill     correct           5.83x
+report: /kaggle/working/GDN-Kernel-Challenge-v3/benchmarks/gdn_prefill_cuda_r6/c17_volatile_vector_c32_w4_full_repeat3.json   (8.2 s)

@@ -1,0 +1,46 @@
+{
+  "name": "c17_volatile_vector_c32_w4_full",
+  "config": {
+    "name": "c17_volatile_vector_c32_w4",
+    "chunk": 32,
+    "recur": "native",
+    "factors": "native",
+    "warps": 4,
+    "solve": "register",
+    "rows": 4,
+    "solve_threads": 128,
+    "fuse_rhs": true,
+    "fuse_recurrence": true,
+    "reuse_mode": 0,
+    "factor_threads": 128,
+    "factor_mode": 0,
+    "vector_state": true
+  },
+  "mode": "full",
+  "passed": true,
+  "speedup": 5.920339824560755,
+  "returncode": 0,
+  "fingerprint": "fd5faa4d05eb38c161777a9ad56f7d05adc97fed2836c423318cc069d6885756",
+  "cases_passed": 10,
+  "cases_total": 10,
+  "timing": {
+    "1x4096": {
+      "submission_us": 3240.4,
+      "baseline_us": 19570.8,
+      "speedup": 6.0395
+    },
+    "4x2048": {
+      "submission_us": 6774.6,
+      "baseline_us": 36718.4,
+      "speedup": 5.42
+    },
+    "1x16384": {
+      "submission_us": 13045.400000000001,
+      "baseline_us": 82697.8,
+      "speedup": 6.3392
+    }
+  },
+  "rel_l2_max": 0.0013498856146698817,
+  "max_rel_max": 0.006993006993006993,
+  "repeat_median": 5.877153320050364
+}

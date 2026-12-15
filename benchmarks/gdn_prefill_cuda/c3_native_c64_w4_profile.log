@@ -1,0 +1,3 @@
+1x4096: prepare=0.569 ms, gram_and_transforms=1.608 ms, triangular_solve_and_pack=9.425 ms, pack_recurrence=0.002 ms, state_propagation=2.455 ms, output_reconstruction=1.892 ms
+4x2048: prepare=1.002 ms, gram_and_transforms=3.062 ms, triangular_solve_and_pack=14.967 ms, pack_recurrence=0.002 ms, state_propagation=2.441 ms, output_reconstruction=2.289 ms
+1x16384: prepare=1.968 ms, gram_and_transforms=5.772 ms, triangular_solve_and_pack=23.157 ms, pack_recurrence=0.002 ms, state_propagation=6.474 ms, output_reconstruction=4.547 ms
