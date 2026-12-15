@@ -1,0 +1,221 @@
+{
+  "submission": "/kaggle/working/GDN-Kernel-Challenge-v3/experiments/gdn_decode_workspace_round2/submission",
+  "kernels_provided": [
+    "conv1d_prefill",
+    "conv1d_decode",
+    "gdn_prefill",
+    "gdn_decode",
+    "gated_rmsnorm"
+  ],
+  "own_backbone": true,
+  "gpu": "Tesla T4",
+  "kernels": {
+    "gdn_decode": {
+      "provided": true,
+      "passed": true,
+      "speedup": 5.2677260046765335,
+      "correctness": [
+        {
+          "case": "shape 3",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 2.4846018041224586e-07,
+              "max_rel": 2.25014400921659e-06
+            },
+            {
+              "index": 1,
+              "rel_l2": 3.5688326744268494e-08,
+              "max_rel": 1.4017551843915495e-07
+            }
+          ]
+        },
+        {
+          "case": "shape 7",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 1.1733254720526705e-05,
+              "max_rel": 0.00012112403100775194
+            },
+            {
+              "index": 1,
+              "rel_l2": 3.260470767285491e-08,
+              "max_rel": 1.1738847273370989e-07
+            }
+          ]
+        },
+        {
+          "case": "shape 1",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 0.0,
+              "max_rel": 0.0
+            },
+            {
+              "index": 1,
+              "rel_l2": 3.469969518176744e-08,
+              "max_rel": 7.790837211936715e-08
+            }
+          ]
+        },
+        {
+          "case": "shape 32",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 7.928435781173736e-06,
+              "max_rel": 0.00014076576576576576
+            },
+            {
+              "index": 1,
+              "rel_l2": 3.5650545359304286e-08,
+              "max_rel": 1.608028306443884e-07
+            }
+          ]
+        },
+        {
+          "case": "shape 256",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 2.2238881465623613e-05,
+              "max_rel": 0.0007961783439490446
+            },
+            {
+              "index": 1,
+              "rel_l2": 3.57813679413862e-08,
+              "max_rel": 1.3935712884179734e-07
+            }
+          ]
+        },
+        {
+          "case": "real activations #0",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 0.0,
+              "max_rel": 0.0
+            },
+            {
+              "index": 1,
+              "rel_l2": 2.6945556029724096e-08,
+              "max_rel": 5.51529756023091e-08
+            }
+          ]
+        },
+        {
+          "case": "real activations #1",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 5.253489564458061e-06,
+              "max_rel": 1.5140503875968992e-05
+            },
+            {
+              "index": 1,
+              "rel_l2": 3.001552069916305e-08,
+              "max_rel": 2.5441310052431487e-08
+            }
+          ]
+        },
+        {
+          "case": "real activations #2",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 0.0,
+              "max_rel": 0.0
+            },
+            {
+              "index": 1,
+              "rel_l2": 5.235355152550265e-08,
+              "max_rel": 6.080682262278919e-08
+            }
+          ]
+        },
+        {
+          "case": "real activations #3",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 0.0,
+              "max_rel": 0.0
+            },
+            {
+              "index": 1,
+              "rel_l2": 1.9598104320139515e-08,
+              "max_rel": 2.7417580832785988e-08
+            }
+          ]
+        },
+        {
+          "case": "real activations #4",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 1.3777351659599114e-07,
+              "max_rel": 3.814697265625e-07
+            },
+            {
+              "index": 1,
+              "rel_l2": 3.4295478430405754e-08,
+              "max_rel": 5.419917894747796e-08
+            }
+          ]
+        },
+        {
+          "case": "real activations #5",
+          "ok": true,
+          "metrics": [
+            {
+              "index": 0,
+              "rel_l2": 0.0,
+              "max_rel": 0.0
+            },
+            {
+              "index": 1,
+              "rel_l2": 5.618981666815416e-08,
+              "max_rel": 9.142229132663923e-08
+            }
+          ]
+        }
+      ],
+      "timing": [
+        {
+          "shape": "1",
+          "baseline_ms": 0.0887,
+          "submission_ms": 0.0143,
+          "speedup": 6.1842,
+          "reps": 144
+        },
+        {
+          "shape": "32",
+          "baseline_ms": 1.487,
+          "submission_ms": 0.2986,
+          "speedup": 4.9802,
+          "reps": 87
+        },
+        {
+          "shape": "256",
+          "baseline_ms": 11.3143,
+          "submission_ms": 2.3839,
+          "speedup": 4.7462,
+          "reps": 19
+        }
+      ]
+    }
+  },
+  "wall_seconds": 5.9
+}
