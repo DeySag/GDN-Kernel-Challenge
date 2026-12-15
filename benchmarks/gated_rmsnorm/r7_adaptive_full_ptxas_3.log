@@ -1,0 +1,11 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN50_GLOBAL__N__f27c7a3b_17_r2_warp_vector_cu_b406843a10rms_kernelILi32ELi1EEEvPK13__nv_bfloat16S3_PKfPS1_if' for 'sm_75'
+ptxas info    : Function properties for _ZN50_GLOBAL__N__f27c7a3b_17_r2_warp_vector_cu_b406843a10rms_kernelILi32ELi1EEEvPK13__nv_bfloat16S3_PKfPS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 0 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 16.822 ms
+ptxas info    : Compiling entry function '_ZN50_GLOBAL__N__f27c7a3b_17_r2_warp_vector_cu_b406843a10rms_kernelILi32ELi4EEEvPK13__nv_bfloat16S3_PKfPS1_if' for 'sm_75'
+ptxas info    : Function properties for _ZN50_GLOBAL__N__f27c7a3b_17_r2_warp_vector_cu_b406843a10rms_kernelILi32ELi4EEEvPK13__nv_bfloat16S3_PKfPS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 16.677 ms

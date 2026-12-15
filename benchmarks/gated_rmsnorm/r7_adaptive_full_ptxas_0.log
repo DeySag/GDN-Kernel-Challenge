@@ -1,0 +1,11 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN48_GLOBAL__N__08e65c0c_15_r6_gate_math_cu_b406843a10rms_kernelILi32ELi1EEEvPK13__nv_bfloat16S3_PKfPS1_if' for 'sm_75'
+ptxas info    : Function properties for _ZN48_GLOBAL__N__08e65c0c_15_r6_gate_math_cu_b406843a10rms_kernelILi32ELi1EEEvPK13__nv_bfloat16S3_PKfPS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 9.830 ms
+ptxas info    : Compiling entry function '_ZN48_GLOBAL__N__08e65c0c_15_r6_gate_math_cu_b406843a10rms_kernelILi32ELi4EEEvPK13__nv_bfloat16S3_PKfPS1_if' for 'sm_75'
+ptxas info    : Function properties for _ZN48_GLOBAL__N__08e65c0c_15_r6_gate_math_cu_b406843a10rms_kernelILi32ELi4EEEvPK13__nv_bfloat16S3_PKfPS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, used 0 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 8.212 ms
