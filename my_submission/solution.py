@@ -116,3 +116,37 @@ def conv1d_prefill(x, weight):
         raise RuntimeError(f"Prefill CUDA error: {err}")
 
     return y, state
+
+
+# === GDN DECODE SPRINT INTEGRATION ===
+import ctypes as _gdn_ctypes
+from pathlib import Path as _GDNPath
+from gdnbench.cuda import load_cuda as _gdn_load, ptr as _gdn_ptr, stream as _gdn_stream
+_gdn_dir = _GDNPath(__file__).resolve().parent / "kernels" / "gdn_decode"
+_gdn_libs = []
+_gdn_launchers = []
+_gdn_prepared = [False, False]
+for _gdn_name, _gdn_flags, _gdn_is_prepared in zip(['d12_factor_decay.cu', 'd9_occupancy.cu'], [['-DGDN_D_COLS=16', '-DGDN_D_ROWS=16', '-DGDN_D_VEC=1', '-DGDN_D_ALG=1', '-DGDN_D_MINBLOCKS=1'], ['-DGDN_D_COLS=32', '-DGDN_D_ROWS=16', '-DGDN_D_VEC=4', '-DGDN_D_ALG=0', '-DGDN_D_MINBLOCKS=1']], _gdn_prepared):
+    _gdn_lib = _gdn_load([str(_gdn_dir / _gdn_name)], name="gdn_decode", extra_flags=_gdn_flags)
+    _gdn_libs.append(_gdn_lib)
+    _gdn_fn = _gdn_lib.launch_gdn_decode
+    _gdn_fn.argtypes = [_gdn_ctypes.c_void_p] * 7 + [_gdn_ctypes.c_int] + [_gdn_ctypes.c_void_p] * (2 if _gdn_is_prepared else 1)
+    _gdn_fn.restype = _gdn_ctypes.c_int
+    _gdn_launchers.append(_gdn_fn)
+_gdn_dispatch = [0, 1, 1]
+
+def gdn_decode(qkv, a, b, A_log, dt_bias, state):
+    B = qkv.shape[0]
+    o = torch.empty((B, 16, 128), dtype=qkv.dtype, device=qkv.device)
+    idx = _gdn_dispatch[0 if B <= 4 else (1 if B <= 64 else 2)]
+    fn = _gdn_launchers[idx]
+    args = (_gdn_ptr(qkv), _gdn_ptr(a), _gdn_ptr(b), _gdn_ptr(A_log),
+            _gdn_ptr(dt_bias), _gdn_ptr(state), _gdn_ptr(o), B)
+    if _gdn_prepared[idx]:
+        scratch = torch.empty((B, 16, 260), dtype=torch.float32, device=qkv.device)
+        err = fn(*args, _gdn_ptr(scratch), _gdn_stream())
+    else:
+        err = fn(*args, _gdn_stream())
+    if err:
+        raise RuntimeError(f"GDN decode CUDA launch error: {err}")
+    return o

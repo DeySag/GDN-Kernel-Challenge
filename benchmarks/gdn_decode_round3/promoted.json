@@ -1,0 +1,59 @@
+{
+  "name": "d14_adaptive_full",
+  "config": {
+    "adaptive": [
+      {
+        "version": 12,
+        "cols": 16,
+        "rows": 16,
+        "vec": 1,
+        "alg": 1,
+        "minblocks": 1
+      },
+      {
+        "version": 9,
+        "cols": 32,
+        "rows": 16,
+        "vec": 4,
+        "alg": 0,
+        "minblocks": 1
+      },
+      {
+        "version": 9,
+        "cols": 32,
+        "rows": 16,
+        "vec": 4,
+        "alg": 0,
+        "minblocks": 1
+      }
+    ]
+  },
+  "mode": "full",
+  "passed": true,
+  "speedup": 5.4816598335136355,
+  "returncode": 0,
+  "fingerprint": "6f4ba3959847261e2fe66c1d785a86ae1f5e50f78949cae70df7689f12a79ef1",
+  "cases_passed": 11,
+  "cases_total": 11,
+  "timing": {
+    "1": {
+      "submission_us": 13.299999999999999,
+      "baseline_us": 88.1,
+      "speedup": 6.6154
+    },
+    "32": {
+      "submission_us": 295.8,
+      "baseline_us": 1487.9,
+      "speedup": 5.0303
+    },
+    "256": {
+      "submission_us": 2285.5,
+      "baseline_us": 11312.699999999999,
+      "speedup": 4.9497
+    }
+  },
+  "output_rel_l2_max": 2.0937170920065153e-05,
+  "output_max_rel_max": 0.0007961783439490446,
+  "state_rel_l2_max": 5.673495526732965e-08,
+  "state_max_rel_max": 1.608028306443884e-07
+}

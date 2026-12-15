@@ -1,14 +1,12 @@
-// GDN Kernel Challenge: Conv1D decode, independently selectable experiments.
-// Copy into my_submission/kernels/conv1d_decode.cu; existing launcher ABI unchanged.
 // Select with load_cuda(..., extra_flags=["-DDECODE_VERSION=2", "-DDECODE_BLOCK=64"]).
-// V1: original fused scalar (__expf, 128 threads). Default: preserve this checkpoint.
+// V1: original fused scalar (__expf, 128 threads).
 // V2: identical computation; sweep DECODE_BLOCK=32,64,128,256,512.
 // V3: aligned 8-byte state/weight loads, packed state store; scalar fallback.
 // V4: V3 + batch/channel grid (no per-element channel modulo).
 // V5: V4 + expf instead of __expf (arithmetic ablation, NOT presumed faster).
 // V6: V4 + provisional size-dependent block selection (fast exp restored).
 //     Tune DECODE_SMALL_BLOCK, DECODE_LARGE_BLOCK, DECODE_SMALL_MAX_ELEMENTS.
-// All versions use BF16 storage and FP32 math; no Tensor Core requirement.
+// All versions use BF16 storage and FP32 math, no Tensor Core requirement.
 // No evaluator modifications, caching of outputs, device setting changes, or sync.
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
@@ -45,11 +43,15 @@ static_assert(DECODE_LARGE_BLOCK >= 32 && DECODE_LARGE_BLOCK <= 1024 && DECODE_L
 static_assert(DECODE_SMALL_MAX_ELEMENTS >= 1, "invalid dispatch threshold");
 static_assert(DECODE_FAST_EXP == 0 || DECODE_FAST_EXP == 1, "invalid exponential selector");
 using BF16 = __nv_bfloat16;
+using us = unsigned int;
+using uint = unsigned int;
+using ll = long long;
+using ull = unsigned long long;
 
 // Bit-preserving packed load/store: PTX accesses global memory directly.
 // All callers check the 8-byte alignment of state and weight base addresses.
 // Each channel's four BF16 values occupy exactly 8 bytes.
-struct Words4 { unsigned int lo, hi; };
+struct Words4 { uint lo, hi; };
 __device__ __forceinline__ Words4 load4(const BF16* p) {
     Words4 v;
     asm("ld.global.v2.u32 {%0, %1}, [%2];"
@@ -60,15 +62,15 @@ __device__ __forceinline__ void store4(BF16* p, Words4 v) {
     asm volatile("st.global.v2.u32 [%0], {%1, %2};"
         :: "l"(p), "r"(v.lo), "r"(v.hi) : "memory");
 }
-__device__ __forceinline__ BF16 low16(unsigned int v) {
-    return __ushort_as_bfloat16(static_cast<unsigned short>(v));
+__device__ __forceinline__ BF16 low16(uint v) {
+    return __ushort_as_bfloat16(static_cast<us>(v));
 }
-__device__ __forceinline__ BF16 high16(unsigned int v) {
-    return __ushort_as_bfloat16(static_cast<unsigned short>(v >> 16));
+__device__ __forceinline__ BF16 high16(uint v) {
+    return __ushort_as_bfloat16(static_cast<us>(v >> 16));
 }
-__device__ __forceinline__ unsigned int pack2(BF16 a, BF16 b) {
-    return static_cast<unsigned int>(__bfloat16_as_ushort(a)) |
-           (static_cast<unsigned int>(__bfloat16_as_ushort(b)) << 16);
+__device__ __forceinline__ uint pack2(BF16 a, BF16 b) {
+    return static_cast<uint>(__bfloat16_as_ushort(a)) |
+           (static_cast<uint>(__bfloat16_as_ushort(b)) << 16);
 }
 __device__ __forceinline__ float silu(float u) {
 #if DECODE_FAST_EXP
@@ -78,7 +80,7 @@ __device__ __forceinline__ float silu(float u) {
 #endif
 }
 
-// One thread owns a complete state row; all reads precede state overwrites.
+// One thread owns a complete state row, all reads precede state overwrites.
 // V1/V2 are the original scalar algorithm. V3+ load/write 8-byte groups.
 // Packed loads fetch the discarded oldest value as well: logical traffic rises
 // from 26 to 28 bytes/output, but fewer load/store instructions and potentially
@@ -140,11 +142,11 @@ __global__ void decode_flat(const BF16* x, BF16* state, const BF16* weight,
 template<bool Packed, typename Index>
 __global__ void decode_grid(const BF16* __restrict__ x, BF16* __restrict__ state,
     const BF16* __restrict__ weight, BF16* __restrict__ y, int B, int C) {
-    const unsigned long long cu = static_cast<unsigned long long>(blockIdx.x) * blockDim.x + threadIdx.x;
+    const ull cu = static_cast<ull>(blockIdx.x) * blockDim.x + threadIdx.x;
     if (cu >= static_cast<unsigned>(C)) return;
     const int c = static_cast<int>(cu);
     // A grid-stride batch loop handles B > the CUDA grid.y limit without extra launches.
-    for (long long b = blockIdx.y; b < B; b += gridDim.y) {
+    for (ll b = blockIdx.y; b < B; b += gridDim.y) {
         const Index i = static_cast<Index>(b) * C + c;
         decode_one<Packed>(x, state, weight, y, i, c);
     }
@@ -155,12 +157,12 @@ template<bool Packed, typename Index>
 static int dispatch(const BF16* x, BF16* state, const BF16* weight, BF16* y,
     int B, int C, int threads, cudaStream_t stream) {
 #if DECODE_VERSION >= 4
-    const dim3 grid(static_cast<unsigned>((static_cast<long long>(C) + threads - 1) / threads),
+    const dim3 grid(static_cast<unsigned>((static_cast<ll>(C) + threads - 1) / threads),
                     static_cast<unsigned>(B < 65535 ? B : 65535));
     decode_grid<Packed, Index><<<grid, threads, 0, stream>>>(x, state, weight, y, B, C);
 #else
-    const long long n = static_cast<long long>(B) * C;
-    const long long blocks = (n + threads - 1) / threads;
+    const ll n = static_cast<ll>(B) * C;
+    const ll blocks = (n + threads - 1) / threads;
     if (blocks > INT_MAX) return static_cast<int>(cudaErrorInvalidConfiguration);
     decode_flat<Packed, Index><<<static_cast<unsigned>(blocks), threads, 0, stream>>>(x, state, weight, y, B, C);
 #endif
@@ -171,7 +173,7 @@ static int dispatch(const BF16* x, BF16* state, const BF16* weight, BF16* y,
 extern "C" int launch_conv1d_decode(const BF16* x, BF16* state,
     const BF16* weight, BF16* y, int B, int C, cudaStream_t stream) {
     if (B <= 0 || C <= 0) return static_cast<int>(cudaErrorInvalidValue);
-    const long long n = static_cast<long long>(B) * C;
+    const ll n = static_cast<ll>(B) * C;
     if (n > LLONG_MAX / 4) return static_cast<int>(cudaErrorInvalidValue);
     int threads = DECODE_BLOCK;
 #if DECODE_VERSION == 1
@@ -189,8 +191,8 @@ extern "C" int launch_conv1d_decode(const BF16* x, BF16* state,
     const bool narrow = n <= (INT_MAX - 1024LL) / 4;
     if (packed) {
         if (narrow) return dispatch<true, int>(x, state, weight, y, B, C, threads, stream);
-        return dispatch<true, long long>(x, state, weight, y, B, C, threads, stream);
+        return dispatch<true, ll>(x, state, weight, y, B, C, threads, stream);
     }
     if (narrow) return dispatch<false, int>(x, state, weight, y, B, C, threads, stream);
-    return dispatch<false, long long>(x, state, weight, y, B, C, threads, stream);
+    return dispatch<false, ll>(x, state, weight, y, B, C, threads, stream);
 }
