@@ -150,3 +150,34 @@ def gdn_decode(qkv, a, b, A_log, dt_bias, state):
     if err:
         raise RuntimeError(f"GDN decode CUDA launch error: {err}")
     return o
+
+
+# === V4 GATED RMSNORM INTEGRATION ===
+# FP32 intermediate arithmetic, BF16 input/output. Organiser control credited in its source.
+import ctypes as _rms_ctypes
+from pathlib import Path as _RMSPath
+from gdnbench.cuda import load_cuda as _rms_load, ptr as _rms_ptr, stream as _rms_stream
+_rms_dir = _RMSPath(__file__).resolve().parent / 'kernels' / 'gated_rmsnorm'
+_rms_libraries = []
+_rms_functions = []
+for _rms_src, _rms_flags in zip(['r6_gate_math.cu', 'r2_warp_vector.cu', 'r2_warp_vector.cu'], [['-DRMS_THREADS=128', '-DRMS_WIDTH=32', '-DRMS_VEC=4', '-DRMS_CAP=0', '-DRMS_MATH=1'], ['-DRMS_THREADS=128', '-DRMS_WIDTH=32', '-DRMS_VEC=4', '-DRMS_CAP=0', '-DRMS_MATH=0'], ['-DRMS_THREADS=32', '-DRMS_WIDTH=32', '-DRMS_VEC=4', '-DRMS_CAP=0', '-DRMS_MATH=0']]):
+    _rms_lib = _rms_load([str(_rms_dir / _rms_src)], name='v4_rmsnorm', extra_flags=_rms_flags)
+    _rms_libraries.append(_rms_lib)
+    _rms_fn = _rms_lib.gated_rmsnorm_launch
+    _rms_fn.argtypes = [_rms_ctypes.c_void_p]*4 + [_rms_ctypes.c_int, _rms_ctypes.c_float, _rms_ctypes.c_void_p]
+    _rms_fn.restype = _rms_ctypes.c_int
+    _rms_functions.append(_rms_fn)
+_rms_dispatch = [0, 1, 2, 2]
+
+def gated_rmsnorm(x, z, weight, eps):
+    N = x.shape[0]
+    y = torch.empty_like(x)
+    if N == 0:
+        return y
+    if N > 2147483647:
+        raise ValueError('Row count exceeds CUDA launcher int range')
+    fn = _rms_functions[_rms_dispatch[0 if N <= 64 else (1 if N <= 8192 else (2 if N <= 131072 else 3))]]
+    err = fn(_rms_ptr(x), _rms_ptr(z), _rms_ptr(weight), _rms_ptr(y), N, eps, _rms_stream())
+    if err:
+        raise RuntimeError(f'Gated RMSNorm CUDA launch error: {err}')
+    return y

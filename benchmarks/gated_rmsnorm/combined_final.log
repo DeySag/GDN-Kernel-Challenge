@@ -1,0 +1,35 @@
+evaluating: /kaggle/working/GDN-Kernel-Challenge-v3/my_submission
+kernels provided: ['conv1d_prefill', 'conv1d_decode', 'gdn_prefill', 'gdn_decode', 'gated_rmsnorm']
+backbone: the submission`s Backbone class
+
+[e2e] correctness: top-1 agreement (tie-aware) 0.9912 over 1712 positions (15 mismatches; strict 0.9807), KL mean 7.13e-04 -> PASS (limits: top-1 >= 0.98, KL <= 1e-02)
+[e2e] prefill_b1_t4096   baseline   3138.03 ms   submission   2898.80 ms     1.08x
+[e2e] prefill_b8_t512    baseline   2679.00 ms   submission   2456.56 ms     1.09x
+[e2e] decode_b1_ctx512   baseline     39.92 ms   submission     25.84 ms     1.54x
+[e2e] decode_b32_ctx256  baseline    101.58 ms   submission     77.00 ms     1.32x
+[conv1d_decode] correctness: 11/11 cases passed
+[conv1d_decode]         1: baseline    0.0266 ms   submission    0.0048 ms      5.51x
+[conv1d_decode]        32: baseline    0.1236 ms   submission    0.0205 ms      6.03x
+[conv1d_decode]       256: baseline    1.1137 ms   submission    0.1326 ms      8.40x
+[conv1d_prefill] correctness: 10/10 cases passed
+[conv1d_prefill]    1x4096: baseline   11.7792 ms   submission    0.4342 ms     27.13x
+[conv1d_prefill]    4x2048: baseline   23.3883 ms   submission    0.9016 ms     25.94x
+[conv1d_prefill]   1x16384: baseline   46.7664 ms   submission    1.8278 ms     25.59x
+[gdn_decode] correctness: 11/11 cases passed
+[gdn_decode]         1: baseline    0.0881 ms   submission    0.0133 ms      6.61x
+[gdn_decode]        32: baseline    1.4890 ms   submission    0.2951 ms      5.04x
+[gdn_decode]       256: baseline   11.3459 ms   submission    2.2760 ms      4.99x
+[gated_rmsnorm] correctness: 16/16 cases passed
+[gated_rmsnorm]        16: baseline    0.0312 ms   submission    0.0042 ms      7.51x
+[gated_rmsnorm]      4096: baseline    0.1106 ms   submission    0.0179 ms      6.17x
+[gated_rmsnorm]     65536: baseline    2.3806 ms   submission    0.2027 ms     11.75x
+[gated_rmsnorm]    262144: baseline    9.3182 ms   submission    0.7867 ms     11.85x
+
+=============================== RESULTS ===============================
+kernel          status          speedup
+conv1d_decode   correct           6.54x
+conv1d_prefill  correct          26.21x
+gdn_decode      correct           5.50x
+gated_rmsnorm   correct           8.96x
+end-to-end      correct           1.24x   (geometric mean of 4 scenarios)
+report: /kaggle/working/GDN-Kernel-Challenge-v3/benchmarks/v4_combined_final.json   (291.3 s)

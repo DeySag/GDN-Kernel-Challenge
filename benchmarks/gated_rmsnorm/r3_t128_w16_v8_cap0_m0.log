@@ -1,0 +1,14 @@
+evaluating: /kaggle/working/GDN-Kernel-Challenge-v3/experiments/gated_rmsnorm_workspace/submission
+kernels provided: ['conv1d_prefill', 'conv1d_decode', 'gdn_prefill', 'gdn_decode', 'gated_rmsnorm']
+backbone: the submission`s Backbone class
+
+[gated_rmsnorm] correctness: 16/16 cases passed
+[gated_rmsnorm]        16: baseline    0.0325 ms   submission    0.0048 ms      6.82x
+[gated_rmsnorm]      4096: baseline    0.1078 ms   submission    0.0179 ms      6.01x
+[gated_rmsnorm]     65536: baseline    2.3912 ms   submission    0.2150 ms     11.12x
+[gated_rmsnorm]    262144: baseline    9.4071 ms   submission    0.8328 ms     11.30x
+
+=============================== RESULTS ===============================
+kernel          status          speedup
+gated_rmsnorm   correct           8.47x
+report: /kaggle/working/GDN-Kernel-Challenge-v3/benchmarks/gated_rmsnorm/r3_t128_w16_v8_cap0_m0.json   (5.9 s)
