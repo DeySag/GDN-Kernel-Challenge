@@ -1,0 +1,112 @@
+evaluating: /kaggle/working/GDN-Kernel-Challenge-v3/experiments/gdn_prefill_cuda_workspace/submission
+kernels provided: ['conv1d_prefill', 'conv1d_decode', 'gdn_prefill', 'gdn_decode', 'gated_rmsnorm']
+backbone: the submission`s Backbone class
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN46_GLOBAL__N__552ea1ec_13_c1_prepare_cu_09d6f2aa4prepIfLi8EEEvPK13__nv_bfloat16S3_S3_PKfS5_PT_S7_S7_PfS8_iiii' for 'sm_75'
+ptxas info    : Function properties for _ZN46_GLOBAL__N__552ea1ec_13_c1_prepare_cu_09d6f2aa4prepIfLi8EEEvPK13__nv_bfloat16S3_S3_PKfS5_PT_S7_S7_PfS8_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : Compile time = 24.238 ms
+ptxas info    : Compiling entry function '_ZN46_GLOBAL__N__552ea1ec_13_c1_prepare_cu_09d6f2aa4prepIfLi4EEEvPK13__nv_bfloat16S3_S3_PKfS5_PT_S7_S7_PfS8_iiii' for 'sm_75'
+ptxas info    : Function properties for _ZN46_GLOBAL__N__552ea1ec_13_c1_prepare_cu_09d6f2aa4prepIfLi4EEEvPK13__nv_bfloat16S3_S3_PKfS5_PT_S7_S7_PfS8_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : Compile time = 22.956 ms
+ptxas info    : Compiling entry function '_ZN46_GLOBAL__N__552ea1ec_13_c1_prepare_cu_09d6f2aa4prepI6__halfLi8EEEvPK13__nv_bfloat16S4_S4_PKfS6_PT_S8_S8_PfS9_iiii' for 'sm_75'
+ptxas info    : Function properties for _ZN46_GLOBAL__N__552ea1ec_13_c1_prepare_cu_09d6f2aa4prepI6__halfLi8EEEvPK13__nv_bfloat16S4_S4_PKfS6_PT_S8_S8_PfS9_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : Compile time = 22.025 ms
+ptxas info    : Compiling entry function '_ZN46_GLOBAL__N__552ea1ec_13_c1_prepare_cu_09d6f2aa4prepI6__halfLi4EEEvPK13__nv_bfloat16S4_S4_PKfS6_PT_S8_S8_PfS9_iiii' for 'sm_75'
+ptxas info    : Function properties for _ZN46_GLOBAL__N__552ea1ec_13_c1_prepare_cu_09d6f2aa4prepI6__halfLi4EEEvPK13__nv_bfloat16S4_S4_PKfS6_PT_S8_S8_PfS9_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : Compile time = 23.350 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__826601f5_19_c2_fused_factors_cu_76f2d1c77factorsILi64ELi4EEEvPK6__halfS3_S3_PKfS5_PfS6_PS1_S7_S7_S6_' for 'sm_75'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__826601f5_19_c2_fused_factors_cu_76f2d1c77factorsILi64ELi4EEEvPK6__halfS3_S3_PKfS5_PfS6_PS1_S7_S7_S6_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 70 registers, used 1 barriers, 4352 bytes smem, 440 bytes cmem[0]
+ptxas info    : Compile time = 86.784 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__826601f5_19_c2_fused_factors_cu_76f2d1c77factorsILi32ELi4EEEvPK6__halfS3_S3_PKfS5_PfS6_PS1_S7_S7_S6_' for 'sm_75'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__826601f5_19_c2_fused_factors_cu_76f2d1c77factorsILi32ELi4EEEvPK6__halfS3_S3_PKfS5_PfS6_PS1_S7_S7_S6_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 67 registers, used 1 barriers, 4224 bytes smem, 440 bytes cmem[0]
+ptxas info    : Compile time = 74.068 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__826601f5_19_c2_fused_factors_cu_76f2d1c77factorsILi16ELi4EEEvPK6__halfS3_S3_PKfS5_PfS6_PS1_S7_S7_S6_' for 'sm_75'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__826601f5_19_c2_fused_factors_cu_76f2d1c77factorsILi16ELi4EEEvPK6__halfS3_S3_PKfS5_PfS6_PS1_S7_S7_S6_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 70 registers, used 1 barriers, 4160 bytes smem, 440 bytes cmem[0]
+ptxas info    : Compile time = 68.147 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a56011reconstructILi64ELi4EEEvPK6__halfS3_S3_S3_P13__nv_bfloat16iii' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a56011reconstructILi64ELi4EEEvPK6__halfS3_S3_S3_P13__nv_bfloat16iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 4096 bytes smem, 404 bytes cmem[0]
+ptxas info    : Compile time = 28.741 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a56011reconstructILi32ELi2EEEvPK6__halfS3_S3_S3_P13__nv_bfloat16iii' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a56011reconstructILi32ELi2EEEvPK6__halfS3_S3_S3_P13__nv_bfloat16iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 2048 bytes smem, 404 bytes cmem[0]
+ptxas info    : Compile time = 23.570 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a56011reconstructILi16ELi1EEEvPK6__halfS3_S3_S3_P13__nv_bfloat16iii' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a56011reconstructILi16ELi1EEEvPK6__halfS3_S3_S3_P13__nv_bfloat16iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 68 registers, used 0 barriers, 1024 bytes smem, 404 bytes cmem[0]
+ptxas info    : Compile time = 20.357 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi64ELi8EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi64ELi8EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 90 registers, used 1 barriers, 14336 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 119.278 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi64ELi4EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi64ELi4EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 139 registers, used 1 barriers, 14336 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 138.726 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi64ELi2EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi64ELi2EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 14336 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 189.873 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi32ELi8EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi32ELi8EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 90 registers, used 1 barriers, 13312 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 87.371 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi32ELi4EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi32ELi4EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 139 registers, used 1 barriers, 13312 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 108.625 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi32ELi2EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi32ELi2EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 13312 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 153.735 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi16ELi8EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi16ELi8EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 90 registers, used 1 barriers, 12800 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 74.496 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi16ELi4EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi16ELi4EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 12800 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 98.297 ms
+ptxas info    : Compiling entry function '_ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi16ELi2EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi' for 'sm_75'
+ptxas info    : Function properties for _ZN55_GLOBAL__N__57293470_22_c3_split_recurrence_cu_f4b7a5609propagateILi16ELi2EEEvPKfPK6__halfS5_S2_PS3_S6_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 12800 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 140.967 ms
+
+[gdn_prefill] correctness: 10/10 cases passed
+[gdn_prefill]    1x4096: baseline   18.9757 ms   submission   17.1448 ms      1.11x
+[gdn_prefill]    4x2048: baseline   35.7662 ms   submission   32.1859 ms      1.11x
+[gdn_prefill]   1x16384: baseline   79.8533 ms   submission   70.1710 ms      1.14x
+
+=============================== RESULTS ===============================
+kernel          status          speedup
+gdn_prefill     correct           1.12x
+report: /kaggle/working/GDN-Kernel-Challenge-v3/benchmarks/gdn_prefill_cuda/c1_prep_c64.json   (29.0 s)

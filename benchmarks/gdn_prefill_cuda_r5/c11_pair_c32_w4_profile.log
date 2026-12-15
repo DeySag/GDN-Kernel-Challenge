@@ -1,0 +1,7 @@
+Synthetic profile: {'name': 'c11_pair_c32_w4', 'chunk': 32, 'recur': 'native', 'factors': 'native', 'warps': 4, 'solve': 'register', 'rows': 4, 'solve_threads': 128, 'fuse_rhs': True, 'fuse_recurrence': True, 'reuse_mode': 0}
+1x4096: prepare=0.571 ms, gram_and_transforms=0.732 ms, triangular_solve_and_pack=0.826 ms, pack_recurrence=0.002 ms, fused_propagation_and_output=3.277 ms
+1x4096: whole-call median=5.380 ms, stage-sum=5.409 ms
+4x2048: prepare=1.010 ms, gram_and_transforms=1.116 ms, triangular_solve_and_pack=1.064 ms, pack_recurrence=0.002 ms, fused_propagation_and_output=3.715 ms
+4x2048: whole-call median=6.893 ms, stage-sum=6.907 ms
+1x16384: prepare=1.955 ms, gram_and_transforms=2.186 ms, triangular_solve_and_pack=2.129 ms, pack_recurrence=0.002 ms, fused_propagation_and_output=8.301 ms
+1x16384: whole-call median=14.428 ms, stage-sum=14.573 ms

@@ -181,3 +181,11 @@ def gated_rmsnorm(x, z, weight, eps):
     if err:
         raise RuntimeError(f'Gated RMSNorm CUDA launch error: {err}')
     return y
+
+# === V5 GDN PREFILL INTEGRATION ===
+# Extended WY chunkwise recurrence; see Yang et al., ICLR 2025 and challenge reference.
+from kernels.gdn_prefill_cuda_r6 import prefill as _v5_prefill
+_v5_config = {'name': 'c17_volatile_vector_c32_w4', 'chunk': 32, 'recur': 'native', 'factors': 'native', 'warps': 4, 'solve': 'register', 'rows': 4, 'solve_threads': 128, 'fuse_rhs': True, 'fuse_recurrence': True, 'reuse_mode': 0, 'factor_threads': 128, 'factor_mode': 0, 'vector_state': True}
+
+def gdn_prefill(qkv, a, b, A_log, dt_bias):
+    return _v5_prefill(qkv,a,b,A_log,dt_bias,_v5_config)
