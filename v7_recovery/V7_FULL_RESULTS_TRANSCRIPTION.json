@@ -1,0 +1,27 @@
+{
+  "provenance": "Transcribed from user-pasted full evaluator terminal output, not original evaluator JSON. Session expired.",
+  "gpu": "Tesla T4",
+  "mode": "full",
+  "returncode": 0,
+  "wall_seconds": 181.0,
+  "kernel_correctness_total": "58/58",
+  "kernels": {
+    "conv1d_prefill": {"correctness": "10/10", "speedup": 27.76},
+    "conv1d_decode": {"correctness": "11/11", "speedup": 6.44},
+    "gdn_prefill": {"correctness": "10/10", "speedup": 5.93},
+    "gdn_decode": {"correctness": "11/11", "speedup": 5.40},
+    "gated_rmsnorm": {"correctness": "16/16", "speedup": 8.95}
+  },
+  "e2e": {
+    "correctness": {"passed": true, "top1": 0.9924, "top1_strict": 0.9836,
+      "positions": 1712, "mismatches": 13, "kl_mean": 0.0008},
+    "speedup": 5.25,
+    "timing": [
+      {"scenario":"prefill_b1_t4096", "baseline_ms":2661.36, "submission_ms":416.61, "speedup":6.38},
+      {"scenario":"prefill_b8_t512", "baseline_ms":2322.15, "submission_ms":363.74, "speedup":6.40},
+      {"scenario":"decode_b1_ctx512", "baseline_ms":43.70, "submission_ms":8.76, "speedup":4.98},
+      {"scenario":"decode_b32_ctx256", "baseline_ms":95.93, "submission_ms":25.66, "speedup":3.73}
+    ]
+  },
+  "qualification": "The decode timings exclude graph capture and audit performed during generation setup. L4 validation pending."
+}
