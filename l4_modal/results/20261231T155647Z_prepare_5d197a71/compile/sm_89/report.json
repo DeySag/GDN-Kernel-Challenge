@@ -1,0 +1,219 @@
+{
+  "arch": "sm_89",
+  "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "compile_only": true,
+  "jobs": [
+    {
+      "name": "v8_decode",
+      "returncode": 0,
+      "elapsed_s": 2.68,
+      "command": [
+        "/usr/local/cuda/bin/nvcc",
+        "-O3",
+        "-std=c++17",
+        "-arch=sm_89",
+        "-shared",
+        "-Xcompiler",
+        "-fPIC",
+        "-Xptxas=-v",
+        "-o",
+        "/__modal/volumes/vo-esvaBj7m3P4KAPCWpv7r21/20261231T155647Z_prepare_5d197a71/compile/sm_89/v8_decode.so",
+        "/root/gdn/my_submission_v8/kernels/ada/ada_decode.cu"
+      ],
+      "compiled": true,
+      "resources": [
+        {
+          "kernel": "_ZN46_GLOBAL__N__2d794ea0_13_ada_decode_cu_63f21c546decodeEPK13__nv_bfloat16S2_S2_PKfS4_PfPS0_",
+          "registers": 58,
+          "shared_bytes": 3336,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "v8_norm",
+      "returncode": 0,
+      "elapsed_s": 2.97,
+      "command": [
+        "/usr/local/cuda/bin/nvcc",
+        "-O3",
+        "-std=c++17",
+        "-arch=sm_89",
+        "-shared",
+        "-Xcompiler",
+        "-fPIC",
+        "-Xptxas=-v",
+        "--fmad=false",
+        "-o",
+        "/__modal/volumes/vo-esvaBj7m3P4KAPCWpv7r21/20261231T155647Z_prepare_5d197a71/compile/sm_89/v8_norm.so",
+        "/root/gdn/my_submission_v8/kernels/ada/ada_norm.cu"
+      ],
+      "compiled": true,
+      "resources": [
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi2048E13__nv_bfloat16Lb0EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 25,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi2048E13__nv_bfloat16Lb1EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 25,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi2048EfLb0EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 25,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi2048EfLb1EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 25,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi1536E13__nv_bfloat16Lb0EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 22,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi1536E13__nv_bfloat16Lb1EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 24,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi1536EfLb0EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 22,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi1536EfLb1EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 24,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi1024E13__nv_bfloat16Lb0EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 21,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi1024E13__nv_bfloat16Lb1EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 21,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi1024EfLb0EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 21,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi1024EfLb1EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 21,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi768E13__nv_bfloat16Lb0EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 19,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi768E13__nv_bfloat16Lb1EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 20,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi768EfLb0EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 19,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi768EfLb1EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 20,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi512E13__nv_bfloat16Lb0EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 19,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi512E13__nv_bfloat16Lb1EEEvPKS1_PKT0_S3_PS1_S7_f",
+          "registers": 19,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi512EfLb0EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 19,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        {
+          "kernel": "_ZN44_GLOBAL__N__50696bbb_11_ada_norm_cu_07f423bd4normILi512EfLb1EEEvPK13__nv_bfloat16PKT0_S3_PS1_S7_f",
+          "registers": 19,
+          "shared_bytes": 32,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

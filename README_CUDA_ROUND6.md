@@ -1,0 +1,5 @@
+# V5 CUDA Round VI
+
+C11 W4 and W2 controls; C15 volatile shared coefficient loads or left-looking shared substitution; C16 paired state transfers using aligned float2/half2, C17 combines both. C15 retains FP32 triangular arithmetic, C16 retains FP32 state and FP16 Tensor Core operands. C15 shared solve uses one independent RHS column per thread, no communication across threads in the solve. C32/T256 shared allocation is approximately 45 KiB including the original Gram workspace; this fits T4 per-block static shared memory. GPU compile, register allocation, and accuracy are unverified until evaluator execution. The CPU checks only validate mathematical equivalence and index ownership, not compiled GPU behavior.
+
+Run `python -u experiments/gdn_prefill_cuda_r6_sweep.py control`, then `c15` and `c16` separately, and `c17` only if C15 is competitive. `full`, `repeat --name <full report name>`, `audit --name <full report name>`, `promote --name <full report name>`, `e2e` are supported. Separate workspace and report directory; no production changes until promotion.

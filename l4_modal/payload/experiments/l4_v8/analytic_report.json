@@ -1,0 +1,183 @@
+{
+  "spec": {
+    "memory_bandwidth_Bps": 300000000000.0,
+    "dense_fp16_FLOPs": 121000000000000.0,
+    "fp32_FLOPs": 30300000000000.0,
+    "l2_bytes": 50331648
+  },
+  "floors": [
+    {
+      "workload": "gdn_decode B64",
+      "minimum_tensor_traffic_bytes": 135270400,
+      "bandwidth_floor_ms": 0.4509013333333333,
+      "l2_ratio": 2.6875813802083335,
+      "assumption": "one FP32 state read and write + BF16 activations; assumes DRAM traffic, ignores caches and gate weights"
+    },
+    {
+      "workload": "conv1d_decode B64",
+      "minimum_tensor_traffic_bytes": 7913472,
+      "bandwidth_floor_ms": 0.02637824,
+      "l2_ratio": 0.1572265625,
+      "assumption": "one conv-state read/write and x/y read/write; weight once"
+    },
+    {
+      "workload": "gdn_decode B512",
+      "minimum_tensor_traffic_bytes": 1082163200,
+      "bandwidth_floor_ms": 3.6072106666666666,
+      "l2_ratio": 21.500651041666668,
+      "assumption": "one FP32 state read and write + BF16 activations; assumes DRAM traffic, ignores caches and gate weights"
+    },
+    {
+      "workload": "conv1d_decode B512",
+      "minimum_tensor_traffic_bytes": 62963712,
+      "bandwidth_floor_ms": 0.20987904,
+      "l2_ratio": 1.2509765625,
+      "assumption": "one conv-state read/write and x/y read/write; weight once"
+    },
+    {
+      "workload": "conv1d_prefill 64x512",
+      "minimum_tensor_traffic_bytes": 808501248,
+      "bandwidth_floor_ms": 2.69500416,
+      "l2_ratio": 16.0634765625,
+      "assumption": "x read and y/state write, ignoring overlapping reads"
+    },
+    {
+      "workload": "gdn_prefill 64x512",
+      "minimum_tensor_traffic_bytes": 603979776,
+      "bandwidth_floor_ms": 2.01326592,
+      "l2_ratio": 12.0,
+      "assumption": "compulsory tensor traffic and FP16 recurrence WMMA FLOPs only; excludes factorization, workspace traffic and gate math",
+      "flops": 55834574848,
+      "compute_floor_ms": 0.461442767338843,
+      "ideal_roofline_floor_ms": 2.01326592
+    },
+    {
+      "workload": "conv1d_prefill 1x16384",
+      "minimum_tensor_traffic_bytes": 402751488,
+      "bandwidth_floor_ms": 1.34250496,
+      "l2_ratio": 8.001953125,
+      "assumption": "x read and y/state write, ignoring overlapping reads"
+    },
+    {
+      "workload": "gdn_prefill 1x16384",
+      "minimum_tensor_traffic_bytes": 269484032,
+      "bandwidth_floor_ms": 0.8982801066666667,
+      "l2_ratio": 5.354166666666667,
+      "assumption": "compulsory tensor traffic and FP16 recurrence WMMA FLOPs only; excludes factorization, workspace traffic and gate math",
+      "flops": 27917287424,
+      "compute_floor_ms": 0.2307213836694215,
+      "ideal_roofline_floor_ms": 0.8982801066666667
+    },
+    {
+      "workload": "gated_rmsnorm N1024",
+      "minimum_tensor_traffic_bytes": 786944,
+      "bandwidth_floor_ms": 0.0026231466666666666,
+      "l2_ratio": 0.015635172526041668,
+      "assumption": "two BF16 inputs, one BF16 output, weight once"
+    },
+    {
+      "workload": "gated_rmsnorm N1048576",
+      "minimum_tensor_traffic_bytes": 805306880,
+      "bandwidth_floor_ms": 2.6843562666666667,
+      "l2_ratio": 16.000010172526043,
+      "assumption": "two BF16 inputs, one BF16 output, weight once"
+    }
+  ],
+  "prefill_workspace_estimates": [
+    {
+      "batch": 64,
+      "tokens": 512,
+      "group": 64,
+      "v7_factor_peak_MiB": 1060.0625,
+      "v8_group_factor_peak_MiB": 1060.0625
+    },
+    {
+      "batch": 64,
+      "tokens": 1024,
+      "group": 32,
+      "v7_factor_peak_MiB": 2120.125,
+      "v8_group_factor_peak_MiB": 1060.0625
+    },
+    {
+      "batch": 8,
+      "tokens": 4096,
+      "group": 8,
+      "v7_factor_peak_MiB": 1060.0625,
+      "v8_group_factor_peak_MiB": 1060.0625
+    },
+    {
+      "batch": 1,
+      "tokens": 16384,
+      "group": 1,
+      "v7_factor_peak_MiB": 530.03125,
+      "v8_group_factor_peak_MiB": 530.03125
+    }
+  ],
+  "occupancy_upper_bounds": [
+    {
+      "variant": "V7 D9",
+      "threads": 512,
+      "regs_per_thread": 32,
+      "shared_bytes": 17932,
+      "blocks_upper_bound": 3,
+      "resident_warps_upper_bound": 48
+    },
+    {
+      "variant": "V7 D9",
+      "threads": 512,
+      "regs_per_thread": 48,
+      "shared_bytes": 17932,
+      "blocks_upper_bound": 2,
+      "resident_warps_upper_bound": 32
+    },
+    {
+      "variant": "V7 D9",
+      "threads": 512,
+      "regs_per_thread": 64,
+      "shared_bytes": 17932,
+      "blocks_upper_bound": 2,
+      "resident_warps_upper_bound": 32
+    },
+    {
+      "variant": "V7 D9",
+      "threads": 512,
+      "regs_per_thread": 80,
+      "shared_bytes": 17932,
+      "blocks_upper_bound": 1,
+      "resident_warps_upper_bound": 16
+    },
+    {
+      "variant": "V8 Ada",
+      "threads": 256,
+      "regs_per_thread": 32,
+      "shared_bytes": 3336,
+      "blocks_upper_bound": 6,
+      "resident_warps_upper_bound": 48
+    },
+    {
+      "variant": "V8 Ada",
+      "threads": 256,
+      "regs_per_thread": 48,
+      "shared_bytes": 3336,
+      "blocks_upper_bound": 5,
+      "resident_warps_upper_bound": 40
+    },
+    {
+      "variant": "V8 Ada",
+      "threads": 256,
+      "regs_per_thread": 64,
+      "shared_bytes": 3336,
+      "blocks_upper_bound": 4,
+      "resident_warps_upper_bound": 32
+    },
+    {
+      "variant": "V8 Ada",
+      "threads": 256,
+      "regs_per_thread": 80,
+      "shared_bytes": 3336,
+      "blocks_upper_bound": 3,
+      "resident_warps_upper_bound": 24
+    }
+  ],
+  "note": "Theoretical ideal lower bounds for equivalent DRAM traffic, not GPU timings or competition scores. Actual cache traffic can differ."
+}

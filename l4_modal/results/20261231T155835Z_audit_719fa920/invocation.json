@@ -1,0 +1,14 @@
+{
+  "args": [
+    "/usr/local/bin/python",
+    "-u",
+    "experiments/l4_v8/gpu_audit.py",
+    "--profile",
+    "auto",
+    "--scope",
+    "kernels",
+    "--out",
+    "/results/20261231T155835Z_audit_719fa920/report.json"
+  ],
+  "disable_graph": false
+}

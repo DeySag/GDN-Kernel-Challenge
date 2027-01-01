@@ -1,0 +1,17 @@
+test_ada_entrypoint_routes_shapes (__main__.TestActualDispatch.test_ada_entrypoint_routes_shapes) ... ok
+test_t4_entrypoint_preserves_v7 (__main__.TestActualDispatch.test_t4_entrypoint_preserves_v7) ... ok
+test_decode_pair_reduction_and_update (__main__.TestMathematics.test_decode_pair_reduction_and_update) ... ok
+test_decode_state_ownership (__main__.TestMathematics.test_decode_state_ownership) ... ok
+test_grouped_attention_equivalence (__main__.TestMathematics.test_grouped_attention_equivalence) ... ok
+test_last_position_mlp (__main__.TestMathematics.test_last_position_mlp) ... ok
+test_register_norm_equivalence (__main__.TestMathematics.test_register_norm_equivalence) ... ok
+test_dispatch (__main__.TestPolicy.test_dispatch) ... ok
+test_graph_capacity (__main__.TestPolicy.test_graph_capacity) ... ok
+test_prefill_budget_and_coverage (__main__.TestPolicy.test_prefill_budget_and_coverage) ... ok
+test_all_python_ast (__main__.TestSources.test_all_python_ast) ... ok
+test_compilation_manifest_and_l4_workloads (__main__.TestSources.test_compilation_manifest_and_l4_workloads) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.255s
+
+OK

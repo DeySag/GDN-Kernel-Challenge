@@ -1,0 +1,19 @@
+{
+  "evaluate.py": "def008fe8601409b0e1e501e545b053d8f3247cd8c6aee68d85894d0515d9a27",
+  "requirements.txt": "6d6ad11cf8dc000a4eb2cdf01387fe39347010010c1bba478561712463c9678b",
+  "gdnbench/__init__.py": "39fb14f1ca24552ec3b620117fe94ac115c94fece3d923127a04ee887c15daca",
+  "gdnbench/backbone.py": "a15f50db8bb244c04b856790ad5e78edf816633f39fec3367fd87c9e6e3cd842",
+  "gdnbench/config.py": "e8b5f8b3c2cccd3417e4ff99aca5567f7f762573aeb2ccee596a0c4ce398d29f",
+  "gdnbench/cuda.py": "420d8be21ff9f46a5e46e3bf82c5476da05f5fd0cceccf6e374402bf63ad9075",
+  "gdnbench/e2e_bench.py": "07a56bc88945e7c2e0774a14214d990e5d0972ca6f0ff4f304010437f654530c",
+  "gdnbench/kernel_bench.py": "120d45de8d7c8ab18fef19f687e41caf934dd0f5f6d7ae9d450afea8ec53065b",
+  "gdnbench/model.py": "71a0412d8abe6682121fc4ff4abb61039f4725261496f4e2517d7b088d2e7779",
+  "gdnbench/reference.py": "7100adaf1ad48d0c0821208f49ec77a3fe1bbef364350dc2915369f2f89aa24b",
+  "gdnbench/settings.py": "84fa993dbbebf50e4b240cac89211f0b965be4811e90a74a130febf9388e7691",
+  "gdnbench/slots.py": "e5c27114cbed7ea9e117a248f5cb92f2f96289d18f0857f7af3844126218bd1d",
+  "gdnbench/timing.py": "097c1ee0c9d5d502d066839f4fefedb627867a1aef65a1dd1613c26681246179",
+  "gdnbench/weights.py": "6789124a0a8f1b4fd07a408d77d7a17714ad0f9878b470d6e0ccea63efaeed86",
+  "data/dev_test_set.json": "699603c229e389cbc901886d5b267b5c62f9c47e9ec2a355f2a45f5614f179d5",
+  "data/eval_text.txt": "d0b8ba9fb100e6f00121f0b09aa739ecdee8884f9f3d5be4b3d40e2411b20b2e",
+  "data/eval_tokens.json": "5157e900ad897c5165adae2a3b639662becd81cd0b873c8f10f608a76c08d98d"
+}

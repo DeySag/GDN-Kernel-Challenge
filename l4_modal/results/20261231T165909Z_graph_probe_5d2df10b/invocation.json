@@ -1,0 +1,18 @@
+{
+  "args": [
+    "/usr/local/bin/python",
+    "-u",
+    "experiments/l4_graph/graph_probe.py",
+    "--case",
+    "b1",
+    "b64",
+    "--modes",
+    "grouped_auto",
+    "native_auto",
+    "grouped_efficient",
+    "expanded_efficient",
+    "native_cudnn",
+    "--out",
+    "/results/20261231T165909Z_graph_probe_5d2df10b/report.json"
+  ]
+}

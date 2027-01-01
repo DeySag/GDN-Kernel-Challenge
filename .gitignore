@@ -24,3 +24,5 @@ __pycache__/
 # Credentials
 .env
 .env.*
+# Modal organiser payload
+/l4_modal/payload/handout/
