@@ -1,0 +1,54 @@
+{
+  "status": "source_candidate_not_gpu_validated",
+  "frozen_v7_git_commit": "48a2abb9ed311472543eb7a2c08015257bd55f5e",
+  "frozen_git_blobs_verified": 26,
+  "offline_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "cuda_sm89_compile": {
+    "status": "pending",
+    "reason": "nvcc unavailable in development workspace"
+  },
+  "gpu_execution": {
+    "status": "not_run",
+    "reason": "no GPU environment available"
+  },
+  "l4_performance": {
+    "status": "unmeasured"
+  },
+  "source_sha256": {
+    "my_submission_v8/kernels/ada/ada_decode.cu": "48fcb99800dac7ddc4664977c3d6865f0072eacee2e2a956b044de9accdd3254",
+    "my_submission_v8/kernels/ada/ada_norm.cu": "dc0e120a12f4187a1a366942e9c41938bf1ae081da842d7b00d349409defe876",
+    "my_submission_v8/kernels/conv1d_decode.cu": "348447bd88331ce721ec18c2ebb869ad2ffe2c55b67e3698ee1421dc409b9c4a",
+    "my_submission_v8/kernels/conv1d_prefill.cu": "70f99c9dc02aaa4758bc4e4e221a6d1bb8ab10029f40ddf10ce7187c605560dd",
+    "my_submission_v8/kernels/gated_rmsnorm/r2_warp_vector.cu": "3850f9fe3513772af6160b2a5ed26b3bd5ebe48364fe3ddec9cd7a5179d03a2a",
+    "my_submission_v8/kernels/gated_rmsnorm/r6_gate_math.cu": "576a0b46d15720b9ff89620d2bf4fd42195a4f7b83462ede55a12761e21d23d9",
+    "my_submission_v8/kernels/gdn_decode/d12_factor_decay.cu": "536e0a637606368e95451d972bbe6b12a145ba9d066e7eea8804e61025be202b",
+    "my_submission_v8/kernels/gdn_decode/d9_occupancy.cu": "0c9aa7651c9196f3adedea76c8dd4b3a767ad613e206d350242c04907f0571ac",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/__init__.py": "a4277b6bfc29feb933fcad2d43a9cedf5ccd3410c23e45588bb9a584cea71b12",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c11_reuse_recurrence.cu": "0466d1868decd3c2e0e4cf011cbff55498c2ab3be59d5e13c0326d44866e96e4",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c13_fused_factors_solve.cu": "cfd92bbbc2804061813414a55168e9081f29476d704eaf80cf436df17c2c5bc7",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c15_lowreg_factors.cu": "ce5f24b5c1551b4ae7a75b52cec46399394cd4293f7fc2bacba151433466028a",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c16_vector_recurrence.cu": "bdc3839e038f92bb5ab148e93becedc6d0a533bd5dafa01fe8614ef47ec87ebc",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c1_prepare.cu": "f58b0daa34efd1bf2fd704d4c52cef24e27e11b0609415c9afeb5a0bc60981ff",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c2_fused_factors.cu": "823dc969025efa82af2516946bdaa67c38783b66c693331974cde48edd0e6696",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c3_split_recurrence.cu": "8404a0b1c339b0118a3187f91dff7cdd9ddcfb00810ad2e3399f824cd7d4061d",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c4_triangular.cu": "d65eba3bd3006d79fb4c34c16f81023787a39f071038278633dbd60c3c46fd97",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c6_warp_mma.cu": "b276494b1084d5d2a99955a2e61bf356c9b780a482b9d5b56da6d677ec230977",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c8_fused_rhs.cu": "2196f160d85bf9c0d402755a02277786ddbc57c7ff33df308925dae2b558052e",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/c9_fused_recurrence.cu": "f0360b78c3087a96d019c2facd689bc7a81726b6abee0103fb203a64c61a7b81",
+    "my_submission_v8/kernels/gdn_prefill_cuda_r6/fp32_control.py": "7831ce28f33f26b0504d94bc7a09a15e27e4cd085114767d9d6fe76d853804e0",
+    "my_submission_v8/solution.py": "721cee0cf440d195da7434adbcfe68af292fdf6b512a098777b317b8c8202655",
+    "my_submission_v8/v65_norm.cu": "a053440a0dd1b0bcb422052e8b9a839ba87625c0ad316435f8f4f5439b3aead6",
+    "my_submission_v8/v65_norm.py": "c6d39831ed35af9d7b6b313c6a5c1d74a006d1e479b470ac8febafdb7b8b751d",
+    "my_submission_v8/v66_swiglu.cu": "34add1777a73a4a644cc300bbf8b23757cc028c322902e54bb2ce9194f0c35a2",
+    "my_submission_v8/v678_tail.py": "ce6546cd9cc53214638584f07be25da75d9d230af90b132b5f4f1d1e166e4f8e",
+    "my_submission_v8/v6_projection.py": "ee74053c94890956e6f994bb70d84f5f05b34473fbb4001d5f3ba0e0d7a9555b",
+    "my_submission_v8/v7_backbone.py": "ff8e66037c8df96b37f0f4e89f9fe6ee54315d5f2761495d713e381646d86911",
+    "my_submission_v8/v7_solution.py": "14b1ecb37e03f418930293ba9b84a92cdb615feb5ee00a2488facb370f49586c",
+    "my_submission_v8/v8_backbone.py": "fe0126309b50d9e0153715ba86f791a6eac8110b11235180225187470ec431a3",
+    "my_submission_v8/v8_native.py": "c936c053a5419ad21f67b47e1f15d214242680ca2b19fa25cb60129d704e7241",
+    "my_submission_v8/v8_policy.py": "99667a3600c009ec6291378ebf0fa06bdbfc70a6b5fa7d6d24b3c9505b287781"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "snapshot": "/__modal/volumes/vo-0A41axuLXHuotO75RGVNuz/hf/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "weight_files": [
+    "model.safetensors-00001-of-00001.safetensors"
+  ]
+}

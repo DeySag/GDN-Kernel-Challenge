@@ -1,0 +1,32 @@
+{
+  "commit": "48a2abb9ed311472543eb7a2c08015257bd55f5e",
+  "tag": "v7.0",
+  "files": {
+    "kernels/conv1d_decode.cu": "380e38e59691765e062104ed8015224082140191",
+    "kernels/conv1d_prefill.cu": "de9287b640dcd0774fbd92e417bcec704976f7df",
+    "kernels/gated_rmsnorm/r2_warp_vector.cu": "63ab9463a028b95e69fd018783dd6025f60a96ed",
+    "kernels/gated_rmsnorm/r6_gate_math.cu": "a40573f8a58be9d14ef0cdea3678e561c5150fcf",
+    "kernels/gdn_decode/d12_factor_decay.cu": "6a00cc1f0a44adff999160304c2b667a92c493ba",
+    "kernels/gdn_decode/d9_occupancy.cu": "35dd957175720b94623e36ae0bec8eaead621b22",
+    "kernels/gdn_prefill_cuda_r6/__init__.py": "20876b39f1b133158ccf33e710a643d381476458",
+    "kernels/gdn_prefill_cuda_r6/c11_reuse_recurrence.cu": "4c5180717b3c46b7acdc3bcfc6891870e1bdb75d",
+    "kernels/gdn_prefill_cuda_r6/c13_fused_factors_solve.cu": "d552660f2b3b7afca2b5e226866b0b19033159bf",
+    "kernels/gdn_prefill_cuda_r6/c15_lowreg_factors.cu": "31017b9fa95626b4b569f28d0276a5830ccd410d",
+    "kernels/gdn_prefill_cuda_r6/c16_vector_recurrence.cu": "3c201b900210c95fecb6a22523a81d90721ac9a4",
+    "kernels/gdn_prefill_cuda_r6/c1_prepare.cu": "a7174a4cabb7db521d99d3de319c08ab5734915f",
+    "kernels/gdn_prefill_cuda_r6/c2_fused_factors.cu": "7313b7138214bbb4eb0bd63170e586c7c1714c22",
+    "kernels/gdn_prefill_cuda_r6/c3_split_recurrence.cu": "dfccc05d554ed4f2cdd0ffa897fc39962a39322e",
+    "kernels/gdn_prefill_cuda_r6/c4_triangular.cu": "35e2446fbbbba4ba19810aa50130ddd3f22db030",
+    "kernels/gdn_prefill_cuda_r6/c6_warp_mma.cu": "d86cdc4c3588e9869ba1fdb8b392a31cf25794f3",
+    "kernels/gdn_prefill_cuda_r6/c8_fused_rhs.cu": "475a8cb6a05147ed23d8a2717fb9a629c6b8c99d",
+    "kernels/gdn_prefill_cuda_r6/c9_fused_recurrence.cu": "484e30bf8a9731f137d079c6af571b120195ddf9",
+    "kernels/gdn_prefill_cuda_r6/fp32_control.py": "a599e5c6471621d5a08adca6caf052cb0f88d164",
+    "solution.py": "eb4e357015870e8042c23164178fe36e06699b24",
+    "v65_norm.cu": "376d353f20df507db0760ca3b383902f26b832d4",
+    "v65_norm.py": "d06b053fc9f488ffae47cef84f79380d606dd918",
+    "v66_swiglu.cu": "6fc668d4191e7e66a942523d68e736ba3109f5a5",
+    "v678_tail.py": "9afa06af35424b3cb453fde8d4073dac58f66b27",
+    "v6_projection.py": "f75df11a2debbd9eb83bb505d0268f4b3db60390",
+    "v7_backbone.py": "d5bcad9a426cf108c280e594551c31094631e820"
+  }
+}

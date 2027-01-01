@@ -1,0 +1,360 @@
+{
+  "gpu": "NVIDIA L4",
+  "capability": [
+    8,
+    9
+  ],
+  "torch": "2.14.0+cu130",
+  "profile": "auto",
+  "large": false,
+  "cases": [
+    {
+      "case": "new_native_library:decode",
+      "passed": true,
+      "metrics": null
+    },
+    {
+      "case": "new_native_library:norm",
+      "passed": true,
+      "metrics": null
+    },
+    {
+      "case": "gdn_decode B8",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 0.0,
+          "max_rel": 0.0
+        },
+        {
+          "index": 1,
+          "rel_l2": 4.0831610969557374e-08,
+          "max_rel": 1.4349422647392428e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode B17",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 1.2071233813717111e-05,
+          "max_rel": 0.00016534391534391533
+        },
+        {
+          "index": 1,
+          "rel_l2": 4.110169550875794e-08,
+          "max_rel": 1.1049445384138388e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode B64",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 3.755667471099059e-05,
+          "max_rel": 0.0010204081632653062
+        },
+        {
+          "index": 1,
+          "rel_l2": 4.5715495426990935e-08,
+          "max_rel": 1.585948077117254e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode misaligned state fallback",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 7.789010426848536e-07,
+          "max_rel": 1.1097301136363637e-05
+        },
+        {
+          "index": 1,
+          "rel_l2": 4.210893391470831e-08,
+          "max_rel": 1.0149194512560575e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode recurrent step 1",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 6.051489857892107e-06,
+          "max_rel": 8.18062827225131e-05
+        },
+        {
+          "index": 1,
+          "rel_l2": 4.6272036162189006e-08,
+          "max_rel": 1.3511233036478033e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode recurrent step 2",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 1.3113746205773287e-05,
+          "max_rel": 0.00016891891891891893
+        },
+        {
+          "index": 1,
+          "rel_l2": 5.0269049227975434e-08,
+          "max_rel": 1.0754868056589965e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode recurrent step 3",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 2.508884426372593e-05,
+          "max_rel": 0.00041946308724832214
+        },
+        {
+          "index": 1,
+          "rel_l2": 5.8603005471175944e-08,
+          "max_rel": 1.1331175122178396e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode recurrent step 4",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 4.597159249820146e-05,
+          "max_rel": 0.0006127450980392157
+        },
+        {
+          "index": 1,
+          "rel_l2": 5.879688144619191e-08,
+          "max_rel": 1.6056102591430874e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode recurrent step 5",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 0.0,
+          "max_rel": 0.0
+        },
+        {
+          "index": 1,
+          "rel_l2": 6.188861538293682e-08,
+          "max_rel": 1.5927496760546253e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode recurrent step 6",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 1.369873615248321e-06,
+          "max_rel": 1.851303317535545e-05
+        },
+        {
+          "index": 1,
+          "rel_l2": 6.368596570565112e-08,
+          "max_rel": 1.6154910078943392e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode recurrent step 7",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 1.6528955344633743e-10,
+          "max_rel": 2.2706531343005954e-09
+        },
+        {
+          "index": 1,
+          "rel_l2": 6.308315363371965e-08,
+          "max_rel": 1.6472539165315026e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_decode recurrent step 8",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 0.0,
+          "max_rel": 0.0
+        },
+        {
+          "index": 1,
+          "rel_l2": 6.379214373538607e-08,
+          "max_rel": 1.3781248723081172e-07
+        }
+      ]
+    },
+    {
+      "case": "gdn_prefill 4x37",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 0.001160815696146891,
+          "max_rel": 0.003472222222222222
+        },
+        {
+          "index": 1,
+          "rel_l2": 0.00031486892024358136,
+          "max_rel": 0.0005267568241301092
+        }
+      ]
+    },
+    {
+      "case": "gdn_prefill 8x127",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 0.0011558576147697598,
+          "max_rel": 0.0030120481927710845
+        },
+        {
+          "index": 1,
+          "rel_l2": 0.000308057000233183,
+          "max_rel": 0.0005280456743426953
+        }
+      ]
+    },
+    {
+      "case": "gdn_prefill 1x513",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 0.0011442671444826906,
+          "max_rel": 0.003067484662576687
+        },
+        {
+          "index": 1,
+          "rel_l2": 0.00030689288281258813,
+          "max_rel": 0.000598244748059904
+        }
+      ]
+    },
+    {
+      "case": "gdn_prefill 16x129",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 0.001148159447373376,
+          "max_rel": 0.005050505050505051
+        },
+        {
+          "index": 1,
+          "rel_l2": 0.0002970852308074411,
+          "max_rel": 0.0004884768188898761
+        }
+      ]
+    },
+    {
+      "case": "gated_rmsnorm N1024",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 0.0,
+          "max_rel": 0.0
+        }
+      ]
+    },
+    {
+      "case": "gated_rmsnorm N8193",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 1.2747420425968182e-05,
+          "max_rel": 0.0004528985507246377
+        }
+      ]
+    },
+    {
+      "case": "gated_rmsnorm N65537",
+      "passed": true,
+      "metrics": [
+        {
+          "index": 0,
+          "rel_l2": 3.0722675648420493e-06,
+          "max_rel": 0.00018601190476190475
+        }
+      ]
+    },
+    {
+      "case": "fused residual RMSNorm D768 torch.bfloat16",
+      "passed": true,
+      "metrics": {
+        "rel_l2": 0.0,
+        "max_rel": 0.0
+      }
+    },
+    {
+      "case": "fused residual RMSNorm D768 torch.float32",
+      "passed": true,
+      "metrics": {
+        "rel_l2": 0.0,
+        "max_rel": 0.0
+      }
+    },
+    {
+      "case": "fused residual RMSNorm D1024 torch.bfloat16",
+      "passed": true,
+      "metrics": {
+        "rel_l2": 1.705627619230654e-05,
+        "max_rel": 0.0007861634949222207
+      }
+    },
+    {
+      "case": "fused residual RMSNorm D1024 torch.float32",
+      "passed": true,
+      "metrics": {
+        "rel_l2": 0.0,
+        "max_rel": 0.0
+      }
+    },
+    {
+      "case": "fused residual RMSNorm D2048 torch.bfloat16",
+      "passed": true,
+      "metrics": {
+        "rel_l2": 0.0,
+        "max_rel": 0.0
+      }
+    },
+    {
+      "case": "fused residual RMSNorm D2048 torch.float32",
+      "passed": true,
+      "metrics": {
+        "rel_l2": 1.2045302355545573e-05,
+        "max_rel": 0.0008278145687654614
+      }
+    }
+  ],
+  "passed": true
+}

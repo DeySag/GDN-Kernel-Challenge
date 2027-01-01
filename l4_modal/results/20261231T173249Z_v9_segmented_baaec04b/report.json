@@ -1,0 +1,1050 @@
+{
+  "kind": "V9 segmented graph diagnostic, not official benchmark",
+  "gpu": "NVIDIA L4",
+  "torch": "2.14.0+cu130",
+  "model_path": "/__modal/volumes/vo-0A41axuLXHuotO75RGVNuz/hf/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17",
+  "cases": {
+    "b1": {
+      "batch": 1,
+      "context": 4096,
+      "graph_count": 7,
+      "logits": [
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 1,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 1,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 1,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 1,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 1,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 1,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 1,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 1,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        }
+      ],
+      "state": {
+        "passed": true,
+        "failed": [],
+        "max_rel_l2": 0.0,
+        "max_rel": 0.0,
+        "tensors": [
+          {
+            "tensor": "conv.0",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.1",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.2",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.4",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.5",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.6",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.8",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.9",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.10",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.12",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.13",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.14",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.16",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.17",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.18",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.20",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.21",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.22",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.0",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.1",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.2",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.4",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.5",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.6",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.8",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.9",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.10",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.12",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.13",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.14",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.16",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.17",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.18",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.20",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.21",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.22",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.3",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.7",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.11",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.15",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.19",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.23",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.3",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.7",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.11",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.15",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.19",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.23",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          }
+        ]
+      },
+      "eligible": true,
+      "samples": {
+        "eager": [
+          {
+            "event_ms": 567.3287963867188,
+            "wall_ms": 567.4015569999824
+          },
+          {
+            "event_ms": 560.62158203125,
+            "wall_ms": 560.698890000026
+          },
+          {
+            "event_ms": 551.0901489257812,
+            "wall_ms": 551.1393980000321
+          }
+        ],
+        "segmented": [
+          {
+            "event_ms": 237.06317138671875,
+            "wall_ms": 237.15630399999554
+          },
+          {
+            "event_ms": 237.60076904296875,
+            "wall_ms": 237.72522000001572
+          },
+          {
+            "event_ms": 237.13075256347656,
+            "wall_ms": 237.20424900000125
+          }
+        ]
+      },
+      "median_ms_per_32_steps": {
+        "eager": 560.62158203125,
+        "segmented": 237.13075256347656
+      },
+      "speedup_vs_v8_eager": 2.36418758836933
+    },
+    "b64": {
+      "batch": 64,
+      "context": 1024,
+      "graph_count": 7,
+      "logits": [
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 64,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 64,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 64,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 64,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 64,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 64,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 64,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        },
+        {
+          "finite": true,
+          "rel_l2": 0.0,
+          "max_rel": 0.0,
+          "max_abs": 0.0,
+          "rows": 64,
+          "top1_mismatches": 0,
+          "strict_mismatches": 0,
+          "max_top1_gap": 0.0
+        }
+      ],
+      "state": {
+        "passed": true,
+        "failed": [],
+        "max_rel_l2": 0.0,
+        "max_rel": 0.0,
+        "tensors": [
+          {
+            "tensor": "conv.0",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.1",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.2",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.4",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.5",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.6",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.8",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.9",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.10",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.12",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.13",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.14",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.16",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.17",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.18",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.20",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.21",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "conv.22",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.0",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.1",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.2",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.4",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.5",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.6",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.8",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.9",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.10",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.12",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.13",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.14",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.16",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.17",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.18",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.20",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.21",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "ssm.22",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.3",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.7",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.11",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.15",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.19",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "k.23",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.3",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.7",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.11",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.15",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.19",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          },
+          {
+            "tensor": "v.23",
+            "finite": true,
+            "rel_l2": 0.0,
+            "max_rel": 0.0,
+            "max_abs": 0.0,
+            "passed": true
+          }
+        ]
+      },
+      "eligible": true,
+      "samples": {
+        "eager": [
+          {
+            "event_ms": 716.779541015625,
+            "wall_ms": 716.8771779999474
+          },
+          {
+            "event_ms": 728.890380859375,
+            "wall_ms": 729.0374940000106
+          },
+          {
+            "event_ms": 716.3361206054688,
+            "wall_ms": 716.4148610000325
+          }
+        ],
+        "segmented": [
+          {
+            "event_ms": 710.4050903320312,
+            "wall_ms": 710.5160429999842
+          },
+          {
+            "event_ms": 711.2283935546875,
+            "wall_ms": 711.3916419999669
+          },
+          {
+            "event_ms": 711.1946411132812,
+            "wall_ms": 711.3330470000392
+          }
+        ]
+      },
+      "median_ms_per_32_steps": {
+        "eager": 716.779541015625,
+        "segmented": 711.1946411132812
+      },
+      "speedup_vs_v8_eager": 1.007852843060799
+    }
+  },
+  "complete": true,
+  "elapsed_s": 292.899227233,
+  "dev_correctness": {
+    "top1": 0.9894859790802002,
+    "top1_strict": 0.9801401495933533,
+    "positions": 1712,
+    "mismatches": 18,
+    "kl_mean": 0.0007671542066819849,
+    "kl_max": 0.006396029620582053,
+    "finite": true,
+    "passed": true
+  }
+}

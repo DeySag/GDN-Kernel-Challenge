@@ -1,0 +1,17 @@
+{
+  "args": [
+    "/usr/local/bin/python",
+    "-u",
+    "experiments/l4_v8/run_l4.py",
+    "--submission",
+    "my_submission",
+    "--profile",
+    "v7",
+    "--scope",
+    "all",
+    "--legacy-checks",
+    "--out",
+    "/results/20261231T160446Z_v7_0fb9d5d0/report.json"
+  ],
+  "disable_graph": false
+}
